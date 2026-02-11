@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Agreement 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe4f1 25%, #ffd4e9 50%, #ffe4f1 75%, #ffeef8 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Cute background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='10' y='35' font-size='25' opacity='0.15'%3E🐱%3C/text%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg width='80' height='80' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='20' y='45' font-size='30' opacity='0.12'%3E💕%3C/text%3E%3C/svg%3E");
+            background-position: 0 0, 40px 40px;
+            background-size: 120px 120px, 160px 160px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255, 182, 193, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 25px 70px rgba(255, 105, 180, 0.4);
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff4d88;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            line-height: 1.3;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.2);
+        }
+
+        .warning {
+            background: #fff3cd;
+            border: 2px dashed #ffc107;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 25px;
+            color: #856404;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .main-text {
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 35px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            position: relative;
+            min-height: 60px;
+        }
+
+        .btn {
+            padding: 18px 45px;
+            font-size: 1.3em;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff4d88 100%);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            background: linear-gradient(135deg, #ff4d88 0%, #ff2e6e 100%);
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: 0 12px 30px rgba(255, 77, 136, 0.4);
+        }
+
+        .btn-yes:active {
+            transform: scale(1.05);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #b8b8b8 0%, #9e9e9e 100%);
+            color: white;
+        }
+
+        /* Fixed NO button - always on top */
+        #noBtnFloating {
+            position: fixed;
+            padding: 18px 45px;
+            font-size: 1.3em;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #b8b8b8 0%, #9e9e9e 100%);
+            color: white;
+            z-index: 99999;
+            display: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            touch-action: none;
+            pointer-events: auto;
+        }
+
+        .message-display {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #ff4d88;
+            z-index: 99998;
+            opacity: 0;
+            pointer-events: none;
+            border: 2px solid #ffb6c1;
+        }
+
+        .message-display.show {
+            animation: messagePopIn 0.5s ease forwards;
+        }
+
+        @keyframes messagePopIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0) scale(1);
+            }
+        }
+
+        /* Success screen */
+        .success-screen {
+            display: none;
+            text-align: center;
+            animation: celebrationBounce 0.8s ease;
+        }
+
+        .success-screen.active {
+            display: block;
+        }
+
+        @keyframes celebrationBounce {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1) rotate(2deg); }
+            50% { transform: scale(0.95) rotate(-2deg); }
+            75% { transform: scale(1.05) rotate(1deg); }
+        }
+
+        .success-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 3em;
+            color: #ff4d88;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 6px rgba(255, 105, 180, 0.3);
+            animation: rainbow 3s ease infinite;
+        }
+
+        @keyframes rainbow {
+            0%, 100% { color: #ff4d88; }
+            33% { color: #ff6b9d; }
+            66% { color: #ff8fab; }
+        }
+
+        .celebration-emoji {
+            font-size: 4em;
+            margin: 20px 0;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: fixed;
+            font-size: 2em;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+            animation: floatUp 3s ease-in forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 1.6em;
+            }
+
+            .main-text {
+                font-size: 1em;
+            }
+
+            .btn {
+                padding: 15px 35px;
+                font-size: 1.1em;
+            }
+
+            #noBtnFloating {
+                padding: 15px 35px;
+                font-size: 1.1em;
+            }
+
+            .success-title {
+                font-size: 2em;
+            }
+
+            .card {
+                padding: 35px 25px;
+            }
+
+            .message-display {
+                font-size: 0.95em;
+                padding: 12px 20px;
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="message-display" id="messageDisplay"></div>
+
+    <div class="container">
+        <div class="card" id="mainCard">
+            <div id="agreementScreen">
+                <h1>This is a legally binding Valentine agreement</h1>
+
+                <div class="warning">
+                    WARNING: Valentine duties include cuddles. Side effects may include excessive affection
+                </div>
+
+                <p class="main-text">
+                    Press 'YES' for the best Valentines with Benjamin Michael Wright and 'NO' to opt out
+                </p>
+
+                <div class="button-container" id="buttonContainer">
+                    <button class="btn btn-yes" id="yesBtn">YES</button>
+                    <button class="btn btn-no" id="noBtn">NO</button>
+                </div>
+            </div>
+
+            <div class="success-screen" id="successScreen">
+                <div class="celebration-emoji">🐱💕🎉</div>
+                <h1 class="success-title">Yipeeeeee u shall enjoy this day Mi Cutie</h1>
+                <div class="celebration-emoji">💖✨🥰</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating NO button that appears after first interaction -->
+    <button id="noBtnFloating">NO</button>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const noBtnFloating = document.getElementById('noBtnFloating');
+        const yesBtn = document.getElementById('yesBtn');
+        const messageDisplay = document.getElementById('messageDisplay');
+        const agreementScreen = document.getElementById('agreementScreen');
+        const successScreen = document.getElementById('successScreen');
+
+        const messages = [
+            "Wait… why are you aiming there?? 👀",
+            "That's illegal.",
+            "Nice try.",
+            "You can't escape that easily.",
+            "The 'No' button is shy."
+        ];
+
+        let messageTimeout;
+        let currentMessageIndex = 0;
+        let isFloating = false;
+
+        function showMessage() {
+            messageDisplay.textContent = messages[currentMessageIndex];
+            messageDisplay.classList.add('show');
+
+            // Move to next message in loop
+            currentMessageIndex = (currentMessageIndex + 1) % messages.length;
+
+            clearTimeout(messageTimeout);
+            messageTimeout = setTimeout(() => {
+                messageDisplay.classList.remove('show');
+            }, 2000);
+        }
+
+        function moveFloatingButton() {
+            const btnRect = noBtnFloating.getBoundingClientRect();
+            const btnWidth = btnRect.width || 150;
+            const btnHeight = btnRect.height || 60;
+            const padding = 20;
+            const borderZone = 150; // Distance from edge to be considered "border area"
+
+            const maxX = window.innerWidth - btnWidth - padding;
+            const maxY = window.innerHeight - btnHeight - padding;
+            const minX = padding;
+            const minY = padding;
+
+            if (maxX > minX && maxY > minY) {
+                let newX, newY;
+
+                // Randomly choose which edge: 0=top, 1=right, 2=bottom, 3=left
+                const edge = Math.floor(Math.random() * 4);
+
+                if (edge === 0) {
+                    // Top edge
+                    newX = minX + Math.random() * (maxX - minX);
+                    newY = minY + Math.random() * borderZone;
+                } else if (edge === 1) {
+                    // Right edge
+                    newX = maxX - borderZone + Math.random() * borderZone;
+                    newY = minY + Math.random() * (maxY - minY);
+                } else if (edge === 2) {
+                    // Bottom edge
+                    newX = minX + Math.random() * (maxX - minX);
+                    newY = maxY - borderZone + Math.random() * borderZone;
+                } else {
+                    // Left edge
+                    newX = minX + Math.random() * borderZone;
+                    newY = minY + Math.random() * (maxY - minY);
+                }
+
+                noBtnFloating.style.left = newX + 'px';
+                noBtnFloating.style.top = newY + 'px';
+            }
+        }
+
+        function startFloating() {
+            if (!isFloating) {
+                isFloating = true;
+                // Hide the original NO button
+                noBtn.style.visibility = 'hidden';
+
+                // Show and position the floating button where the original was
+                const noBtnRect = noBtn.getBoundingClientRect();
+                noBtnFloating.style.left = noBtnRect.left + 'px';
+                noBtnFloating.style.top = noBtnRect.top + 'px';
+                noBtnFloating.style.display = 'block';
+            }
+
+            moveFloatingButton();
+            showMessage();
+        }
+
+        // Events for original NO button
+        noBtn.addEventListener('mouseenter', startFloating);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            startFloating();
+        }, { passive: false });
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            startFloating();
+        });
+
+        // Events for floating NO button
+        noBtnFloating.addEventListener('mouseenter', () => {
+            moveFloatingButton();
+            showMessage();
+        });
+
+        noBtnFloating.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            moveFloatingButton();
+            showMessage();
+        }, { passive: false });
+
+        noBtnFloating.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            moveFloatingButton();
+            showMessage();
+        });
+
+        // YES button click
+        yesBtn.addEventListener('click', () => {
+            agreementScreen.style.display = 'none';
+            successScreen.classList.add('active');
+            // Hide floating button on success
+            noBtnFloating.style.display = 'none';
+
+            createHeartsCelebration();
+        });
+
+        function createHeartsCelebration() {
+            const heartEmojis = ['💕', '💖', '💗', '💓', '💝', '💞', '❤️', '🐱'];
+
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 3000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
